@@ -1,0 +1,81 @@
+name: CodexMeter
+options:
+  bundleIdPrefix: com.willdu
+  deploymentTarget:
+    macOS: "14.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "2"
+targets:
+  CodexMeterCore:
+    type: framework
+    platform: macOS
+    sources: [Sources/CodexMeterCore]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.willdu.CodexMeterCore
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+  CodexMeter:
+    type: application
+    platform: macOS
+    sources: [Sources/CodexMeterApp]
+    dependencies:
+      - target: CodexMeterCore
+      - target: CodexMeterWidget
+        embed: true
+    info:
+      path: Configuration/App-Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSUIElement: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.willdu.CodexMeter
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: U4UX786NAL
+        CODE_SIGN_ENTITLEMENTS: Configuration/CodexMeter.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Configuration/App-Info.plist
+  CodexMeterWidget:
+    type: app-extension
+    platform: macOS
+    sources: [Sources/CodexMeterWidget]
+    dependencies:
+      - target: CodexMeterCore
+    info:
+      path: Configuration/Widget-Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.willdu.CodexMeter.Widget
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: U4UX786NAL
+        CODE_SIGN_ENTITLEMENTS: Configuration/CodexMeterWidget.entitlements
+        SKIP_INSTALL: YES
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Configuration/Widget-Info.plist
+        INFOPLIST_KEY_NSExtensionPointIdentifier: com.apple.widgetkit-extension
+  CodexMeterCoreTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests/CodexMeterCoreTests]
+    dependencies:
+      - target: CodexMeterCore
+schemes:
+  CodexMeter:
+    build:
+      targets:
+        CodexMeter: all
+        CodexMeterWidget: all
+        CodexMeterCoreTests: [test]
+    test:
+      targets: [CodexMeterCoreTests]
