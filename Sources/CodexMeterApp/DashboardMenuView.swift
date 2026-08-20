@@ -252,7 +252,7 @@ private struct SubscriptionUsageCard: View {
                 .foregroundStyle(.primary)
 
             if let weekly = usage.weekly {
-                let displayPercent = isRemainingMode ? weekly.remainingPercent : weekly.usedPercent
+                let displayPercent = isRemainingMode ? weekly.remainingPercent : weekly.effectiveUsedPercent
 
                 HStack(spacing: 14) {
                     // Left: Large Donut Ring Gauge
@@ -323,7 +323,7 @@ private struct SubscriptionUsageCard: View {
                                             .foregroundStyle(Color(red: 0.35, green: 0.40, blue: 0.50))
                                     }
 
-                                    Text("\(Int(fiveHour.usedPercent.rounded()))% Used")
+                                    Text("\(Int(fiveHour.effectiveUsedPercent.rounded()))% Used")
                                         .font(.system(size: 16, weight: .bold, design: .rounded))
                                         .foregroundStyle(Color.primary)
                                         .lineLimit(1)
@@ -342,7 +342,7 @@ private struct SubscriptionUsageCard: View {
                                             .foregroundStyle(Color(red: 0.35, green: 0.40, blue: 0.50))
                                     }
 
-                                    Text("\(Int(weekly.usedPercent.rounded()))% Used")
+                                    Text("\(Int(weekly.effectiveUsedPercent.rounded()))% Used")
                                         .font(.system(size: 16, weight: .bold, design: .rounded))
                                         .foregroundStyle(Color.primary)
                                         .lineLimit(1)

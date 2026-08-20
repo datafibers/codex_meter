@@ -12,8 +12,16 @@ public struct UsageWindow: Codable, Equatable, Sendable, Identifiable {
         self.resetsAt = resetsAt
     }
 
+    public var isExpired: Bool {
+        Date.now >= resetsAt
+    }
+
+    public var effectiveUsedPercent: Double {
+        isExpired ? 0 : usedPercent
+    }
+
     public var remainingPercent: Double {
-        max(0, min(100, 100 - usedPercent))
+        max(0, min(100, 100 - effectiveUsedPercent))
     }
 
     public var kind: Kind {

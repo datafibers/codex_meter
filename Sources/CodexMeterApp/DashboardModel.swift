@@ -104,7 +104,7 @@ final class DashboardModel: ObservableObject {
             return ""
         case .percentageOnly, .percentageAndIcon:
             guard let weekly = snapshot.usage?.weekly else { return "Codex" }
-            let percent = metricDisplayMode == .remaining ? weekly.remainingPercent : weekly.usedPercent
+            let percent = metricDisplayMode == .remaining ? weekly.remainingPercent : weekly.effectiveUsedPercent
             return "\(Int(percent.rounded()))%"
         }
     }
@@ -245,11 +245,11 @@ final class DashboardModel: ObservableObject {
     func copySummaryToClipboard() {
         var lines: [String] = ["📊 Codex Meter Summary"]
         if let weekly = snapshot.usage?.weekly {
-            lines.append("• Weekly Quota: \(Int(weekly.usedPercent.rounded()))% Used (\(Int(weekly.remainingPercent.rounded()))% Available)")
+            lines.append("• Weekly Quota: \(Int(weekly.effectiveUsedPercent.rounded()))% Used (\(Int(weekly.remainingPercent.rounded()))% Available)")
             lines.append("• Quota Reset: \(weekly.resetsAt.formatted(date: .abbreviated, time: .shortened))")
         }
         if let fiveHour = snapshot.usage?.fiveHour {
-            lines.append("• 5h Limit: \(Int(fiveHour.usedPercent.rounded()))% Used")
+            lines.append("• 5h Limit: \(Int(fiveHour.effectiveUsedPercent.rounded()))% Used")
         }
         if let forecast = snapshot.forecast {
             lines.append("• 24h Reset Chance: \(forecast.probability24h)%")

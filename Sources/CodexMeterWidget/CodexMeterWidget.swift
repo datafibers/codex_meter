@@ -121,7 +121,7 @@ private struct MediumWidget: View {
                     detailRow(icon: "arrow.counterclockwise", title: "Weekly reset", value: weekly.resetsAt.formatted(.relative(presentation: .named)))
 
                     if let fiveHour = snapshot.usage?.fiveHour {
-                        detailRow(icon: "chart.bar.fill", title: "5h usage", value: "\(Int(fiveHour.usedPercent.rounded()))%")
+                        detailRow(icon: "chart.bar.fill", title: "5h usage", value: "\(Int(fiveHour.effectiveUsedPercent.rounded()))%")
                     }
 
                     if let forecast = snapshot.forecast {
@@ -205,7 +205,7 @@ private struct LargeWidget: View {
                                 metricTile(
                                     icon: "chart.bar.fill",
                                     title: "5h Rolling Limit",
-                                    value: "\(Int(fiveHour.usedPercent.rounded()))% Used",
+                                    value: "\(Int(fiveHour.effectiveUsedPercent.rounded()))% Used",
                                     detail: "Resets \(fiveHour.resetsAt.formatted(.relative(presentation: .named)))",
                                     color: .green
                                 )
@@ -403,7 +403,7 @@ private struct WidgetGauge: View {
                 .stroke(Color.primary.opacity(0.10), lineWidth: 7)
 
             Circle()
-                .trim(from: 0, to: min(max(window.usedPercent / 100, 0.01), 1))
+                .trim(from: 0, to: min(max(window.effectiveUsedPercent / 100, 0.01), 1))
                 .stroke(
                     LinearGradient(
                         colors: [tint.opacity(0.6), tint],
